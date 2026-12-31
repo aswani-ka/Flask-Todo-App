@@ -1,1 +1,6 @@
 Flask
+<<<<<<< HEAD
+=======
+pymongo
+python-dotenv
+>>>>>>> master_2

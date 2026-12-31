@@ -1,20 +1,3 @@
-<<<<<<< HEAD
-from flask import Flask, render_template
-
-
-app = Flask(__name__)
-
-@app.route("/")
-def home():
-    return render_template("index.html")
-
-
-if __name__ == "__main__":
-    app.run(debug=True)
-
-
-
-=======
 import os
 import pymongo
 from dotenv import load_dotenv
@@ -27,7 +10,6 @@ app = Flask(__name__)
 
 MONGO_URI = os.getenv("MONGO_URI")
 
-
 try:
     client = pymongo.MongoClient(MONGO_URI)
     db = client["flask_todo_app"]
@@ -35,6 +17,9 @@ try:
 except PyMongoError as e:
     print(f"Error connecting to MongoDB: {e}")
 
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 @app.route("/submittodoitem", methods=["POST"])
 
@@ -71,4 +56,3 @@ def submit_todo_item():
 if __name__ == "__main__":
     app.run(debug=True)
 
->>>>>>> master_2
